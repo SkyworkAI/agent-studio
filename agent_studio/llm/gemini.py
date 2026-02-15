@@ -94,8 +94,8 @@ class GeminiProvider(BaseModel):
                 response = model.generate_content(
                     contents=model_message, generation_config=generation_config
                 )
-            except Exception:
-                raise genai.types.IncompleteIterationError
+            except Exception as e:
+                raise genai.types.IncompleteIterationError from e
             token_count = model.count_tokens(model_message)
             info = {
                 "total_tokens": token_count.total_tokens,
